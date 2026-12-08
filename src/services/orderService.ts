@@ -1,4 +1,4 @@
-import { collection, addDoc, getDocs, getDoc, query, where, doc, updateDoc, deleteDoc, runTransaction } from 'firebase/firestore';
+import { collection, getDocs, getDoc, query, where, doc, updateDoc, deleteDoc, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase';
 import type { CartItem, Order, OrderStatus } from '../types';
 
