@@ -4,7 +4,7 @@ E-commerce de artículos de pádel. Proyecto integrador de Patagonix Tech (SPA f
 
 **🔗 Demo:** https://padelshop-two.vercel.app
 **📦 Repositorio:** https://github.com/joaco2003/ProyectoM5_JoaquinSuarez
-**👤 Autor:** TU NOMBRE
+**👤 Autor:** Joaquin Suarez 
 
 ---
 
