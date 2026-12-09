@@ -30,6 +30,8 @@ export interface Order {
   total: number;
   status: OrderStatus;
   createdAt: number; // Fecha en milisegundos
+  buyerName?: string;   // Nombre de quien compró (copia al momento de la compra)
+  buyerEmail?: string;  // Email de quien compró
 }
 export type Role = 'customer' | 'admin'; // Los dos únicos roles posibles
 

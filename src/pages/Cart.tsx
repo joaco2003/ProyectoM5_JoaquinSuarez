@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useOrders } from '../context/OrdersContext';
 import { createOrder } from '../services/orderService';
 import ProductImage from '../components/ProductImage';
+import { getProfile } from '../services/profileService';
 
 export default function Cart() {
   const { items, total, dispatch } = useCart();
@@ -20,7 +21,10 @@ export default function Cart() {
     setError('');
     try {
       await new Promise((r) => setTimeout(r, 1000));          // Pago simulado
-      await createOrder(user.uid, items, total);              // Crea la orden y descuenta stock
+            // Nombre del comprador: el del perfil; si no lo completó, el de Google; y si no, el email
+      const profile = await getProfile(user.uid).catch(() => null);
+      const buyerName = profile?.name?.trim() || user.displayName || user.email || '';
+      await createOrder(user.uid, items, total, { name: buyerName, email: user.email ?? '' });
       await refresh();
       dispatch({ type: 'CLEAR' });
       navigate('/orders');

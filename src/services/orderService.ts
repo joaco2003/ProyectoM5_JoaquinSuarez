@@ -3,7 +3,13 @@ import { db } from '../firebase';
 import type { CartItem, Order, OrderStatus } from '../types';
 
 // Crea la orden Y descuenta el stock en una sola operación: o se hace todo o no se hace nada
-export async function createOrder(userId: string, items: CartItem[], total: number) {
+// Crea la orden Y descuenta el stock en una sola operación: o se hace todo o no se hace nada
+export async function createOrder(
+  userId: string,
+  items: CartItem[],
+  total: number,
+  buyer: { name: string; email: string },   // Datos de quien compra
+) {
   await runTransaction(db, async (tx) => {
     const refs = items.map((i) => doc(db, 'products', i.productId));   // Referencia a cada producto comprado
     const snaps = await Promise.all(refs.map((r) => tx.get(r)));        // 1) PRIMERO se lee el stock actual
@@ -17,8 +23,12 @@ export async function createOrder(userId: string, items: CartItem[], total: numb
     // 2) DESPUÉS se escribe: se descuenta lo comprado de cada producto
     snaps.forEach((s, n) => tx.update(refs[n], { stock: (s.data()!.stock ?? 0) - items[n].quantity }));
 
-    // Y se crea la orden
-    tx.set(doc(collection(db, 'orders')), { userId, items, total, status: 'pending', createdAt: Date.now() });
+    // Y se crea la orden, ahora con el nombre y el email del comprador
+    tx.set(doc(collection(db, 'orders')), {
+      userId, items, total, status: 'pending', createdAt: Date.now(),
+      buyerName: buyer.name,
+      buyerEmail: buyer.email,
+    });
   });
 }
 

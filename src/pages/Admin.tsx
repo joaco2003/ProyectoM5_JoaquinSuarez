@@ -192,7 +192,10 @@ export default function Admin() {
         {orders.map((o) => (
           <div key={o.id} className="row">
             <div>
-              <p className="muted small">{new Date(o.createdAt).toLocaleString('es-AR')} · {o.userId}</p>
+             <p className="muted small">
+  {new Date(o.createdAt).toLocaleString('es-AR')} · <b>{o.buyerName || o.buyerEmail || o.userId}</b>
+  {o.buyerName && o.buyerEmail && ` (${o.buyerEmail})`}
+</p>
               <p>{o.items.map((i) => `${i.quantity}× ${i.name}`).join(', ')} — <b>${o.total.toLocaleString('es-AR')}</b></p>
             </div>
             <span className="row-actions">
