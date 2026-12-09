@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import { cartReducer, getTotal } from './cartReducer'
 import type { CartItem } from '../types'
 import { cartReducer, getTotal, mergeCarts } from './cartReducer'
 
