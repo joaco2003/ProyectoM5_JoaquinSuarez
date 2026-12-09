@@ -423,6 +423,9 @@ background-color: #111827;
 .step-done { color: #16a34a; font-weight: 600; }
 .step-done .step-dot { background: #16a34a; color: #fff; }   /* Los pasos alcanzados se pintan de verde */
 .step-label { font-size: .85rem; }
+/* Casilla "destacado" del formulario */
+.check-row { display: flex; align-items: center; gap: .5rem; cursor: pointer; font-weight: 600; }
+.check-row input { width: 1.1rem; height: 1.1rem; accent-color: #16a34a; }  /* Casilla en verde */
 /* Modo oscuro */
 .dark .login-card { background: #1f2937; color: #f3f4f6; }
 .dark .login-input { border-color: #4b5563; }

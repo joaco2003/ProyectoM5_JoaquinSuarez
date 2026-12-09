@@ -8,7 +8,8 @@ export default function Landing() {
   const [products, setProducts] = useState<Product[]>([]);
   useEffect(() => { getProducts().then(setProducts); }, []);   // Trae los productos al abrir la página
 
-  const featured = products.slice(0, 4);                        // Los primeros 4 son los "destacados"
+  const marked = products.filter((p) => p.featured);                 // Los que el admin marcó
+const featured = marked.length > 0 ? marked.slice(0, 8) : products.slice(0, 4);
 
   return (
     <div className="stack stack-lg">

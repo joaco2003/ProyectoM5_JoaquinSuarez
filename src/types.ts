@@ -11,6 +11,7 @@ export interface Product {
   description?: string;  // Descripción corta del producto
   features?: string[];   // Lista de características (una por ítem)
     stock?: number;     // Unidades disponibles (si falta, se considera 0)
+    featured?: boolean;   // true = aparece en "Productos destacados" del inicio  
 }
 export interface CartItem {
   productId: string; // A qué producto corresponde

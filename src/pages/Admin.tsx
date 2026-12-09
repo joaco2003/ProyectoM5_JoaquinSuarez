@@ -11,6 +11,7 @@ const EMPTY = {
   name: '', price: '', category: '', emoji: '🎾', imageUrl: '', imageKey: '',
   extraImageKeys: [] as string[],                      // Lista de fotos adicionales (nombres en S3)
   description: '', features: '', stock: '',
+   featured: false,   
 };
 
 export default function Admin() {
@@ -37,6 +38,7 @@ export default function Admin() {
       extraImageKeys: p.extraImageKeys ?? [],
       description: p.description ?? '', features: (p.features ?? []).join('\n'),
       stock: String(p.stock ?? 0),
+      featured: p.featured ?? false,
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -79,6 +81,7 @@ export default function Admin() {
       description: form.description.trim(),
       features: form.features.split('\n').map((f) => f.trim()).filter(Boolean),
       stock: Number(form.stock),
+      featured: form.featured,
     };
     if (editingId) await updateProduct(editingId, data);
     else await createProduct(data);
@@ -159,6 +162,11 @@ export default function Admin() {
             <span>Características (una por línea)</span>
             <textarea className="field" placeholder={'Forma: Diamante\nPeso: 365 g'} value={form.features} onChange={(e) => setForm({ ...form, features: e.target.value })} />
           </label>
+          <label className="check-row col-6">
+  <input type="checkbox" checked={form.featured}
+    onChange={(e) => setForm({ ...form, featured: e.target.checked })} />
+  ⭐ Mostrar en productos destacados del inicio
+</label>
 
           <div className="form-actions col-6">
             <button className="primary-btn" disabled={uploading}>{editingId ? 'Guardar cambios' : 'Agregar producto'}</button>
@@ -179,6 +187,11 @@ export default function Admin() {
               </span>
             </span>
             <span className="row-actions">
+              <button className="icon-btn" aria-label="Destacar"
+                title={p.featured ? 'Quitar de destacados' : 'Marcar como destacado'}
+                  onClick={async () => { await updateProduct(p.id, { featured: !p.  featured }); reload(); }}>
+                    {p.featured ? '⭐' : '☆'}
+                </button>
               <button className="icon-btn" onClick={() => startEdit(p)} aria-label="Editar">✏️</button>
               <button className="icon-btn" onClick={async () => { if (window.confirm('¿Borrar este producto?')) { await deleteProduct(p.id); reload(); } }} aria-label="Borrar">🗑️</button>
             </span>
