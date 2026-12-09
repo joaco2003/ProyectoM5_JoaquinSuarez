@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { cartReducer, getTotal } from './cartReducer'
 import type { CartItem } from '../types'
+import { cartReducer, getTotal, mergeCarts } from './cartReducer'
 
 // Productos de ejemplo para usar en los tests
 const pala = { productId: 'p1', name: 'Pala Pro', price: 100 }
@@ -68,6 +69,10 @@ describe('cartReducer', () => {
     const result = cartReducer(state, { type: 'SET_QTY', productId: 'p1', quantity: 10 })
     expect(result[0].quantity).toBe(3)
   })
+    it('SET reemplaza todo el carrito por la lista indicada', () => {
+    const result = cartReducer([itemOf(pala, 1)], { type: 'SET', items: [itemOf(pelota, 4)] })
+    expect(result).toEqual([itemOf(pelota, 4)])
+  })
 })
 
 describe('getTotal', () => {
@@ -77,5 +82,22 @@ describe('getTotal', () => {
 
   it('devuelve 0 con el carrito vacío', () => {
     expect(getTotal([])).toBe(0)
+  })
+})
+
+describe('mergeCarts', () => {
+  it('suma las cantidades de un producto que está en los dos carritos', () => {
+    const result = mergeCarts([itemOf(pala, 1)], [itemOf(pala, 2)])
+    expect(result).toHaveLength(1)
+    expect(result[0].quantity).toBe(3)
+  })
+
+  it('conserva los productos que están en uno solo', () => {
+    const result = mergeCarts([itemOf(pala, 1)], [itemOf(pelota, 2)])
+    expect(result.map((i) => i.productId).sort()).toEqual(['p1', 'p2'])
+  })
+
+  it('con un carrito vacío devuelve el otro tal cual', () => {
+    expect(mergeCarts([], [itemOf(pala, 2)])).toEqual([itemOf(pala, 2)])
   })
 })
